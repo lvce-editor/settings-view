@@ -8,26 +8,29 @@ import { getItemUrlVirtualDom } from '../src/parts/GetItemUrlDom/GetItemUrlDom.t
 import * as SettingItemType from '../src/parts/SettingItemType/SettingItemType.ts'
 import * as SettingStrings from '../src/parts/SettingStrings/SettingStrings.ts'
 
-test('getItemUrlVirtualDom returns virtual DOM without error when no validation', () => {
+test.each([
+  { id: 'test', isModified: false },
+  { id: 'test', isModified: true },
+  { id: 'test.setting.url', isModified: false },
+  { category: 'editor', description: 'Homepage URL', heading: 'Homepage', id: 'homepage', isModified: true },
+] as const)('renders the URL control for $id', (overrides) => {
   const item: DisplaySettingItem = {
     category: 'test',
     description: 'Test description',
     errorMessage: '',
     hasError: false,
     heading: 'Test Setting',
-    id: 'test',
-    isModified: false,
     type: SettingItemType.Url,
     value: 'https://example.com',
+    ...overrides,
   }
-  const result = getItemUrlVirtualDom(item)
   const domId = getInputId(item.id)
 
-  expect(result).toEqual([
+  expect(getItemUrlVirtualDom(item)).toEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,
-      'data-modified': false,
+      'data-modified': item.isModified,
       name: item.id,
       role: AriaRoles.Group,
       type: VirtualDomElements.Div,
@@ -37,20 +40,20 @@ test('getItemUrlVirtualDom returns virtual DOM without error when no validation'
       className: ClassNames.SettingsItemHeading,
       type: VirtualDomElements.H3,
     },
-    text('Test Setting'),
+    text(item.heading),
     {
       childCount: 1,
       className: ClassNames.Label,
       htmlFor: domId,
       type: VirtualDomElements.Label,
     },
-    text('Test description'),
+    text(item.description),
     {
       childCount: 0,
       className: ClassNames.InputBox,
       id: domId,
       inputType: 'url',
-      name: 'test',
+      name: item.id,
       onInput: DomEventListenerFunctions.HandleSettingInput,
       placeholder: SettingStrings.urlValue(),
       type: VirtualDomElements.Input,
@@ -111,205 +114,5 @@ test('getItemUrlVirtualDom returns virtual DOM with error when validation fails'
       type: VirtualDomElements.Div,
     },
     text('Invalid URL provided'),
-  ])
-})
-
-test('getItemUrlVirtualDom handles modified state', () => {
-  const item: DisplaySettingItem = {
-    category: 'test',
-    description: 'Test description',
-    errorMessage: '',
-    hasError: false,
-    heading: 'Test Setting',
-    id: 'test',
-    isModified: true,
-    type: SettingItemType.Url,
-    value: 'https://example.com',
-  }
-  const result = getItemUrlVirtualDom(item)
-  const domId = getInputId(item.id)
-
-  expect(result).toEqual([
-    {
-      childCount: 3,
-      className: ClassNames.SettingsItem,
-      'data-modified': true,
-      name: item.id,
-      role: AriaRoles.Group,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.SettingsItemHeading,
-      type: VirtualDomElements.H3,
-    },
-    text('Test Setting'),
-    {
-      childCount: 1,
-      className: ClassNames.Label,
-      htmlFor: domId,
-      type: VirtualDomElements.Label,
-    },
-    text('Test description'),
-    {
-      childCount: 0,
-      className: ClassNames.InputBox,
-      id: domId,
-      inputType: 'url',
-      name: 'test',
-      onInput: DomEventListenerFunctions.HandleSettingInput,
-      placeholder: SettingStrings.urlValue(),
-      type: VirtualDomElements.Input,
-    },
-  ])
-})
-
-test('getItemUrlVirtualDom uses correct input type', () => {
-  const item: DisplaySettingItem = {
-    category: 'test',
-    description: 'Test description',
-    errorMessage: '',
-    hasError: false,
-    heading: 'Test Setting',
-    id: 'test',
-    isModified: false,
-    type: SettingItemType.Url,
-    value: 'https://example.com',
-  }
-  const result = getItemUrlVirtualDom(item)
-  const domId = getInputId(item.id)
-
-  expect(result).toEqual([
-    {
-      childCount: 3,
-      className: ClassNames.SettingsItem,
-      'data-modified': false,
-      name: item.id,
-      role: AriaRoles.Group,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.SettingsItemHeading,
-      type: VirtualDomElements.H3,
-    },
-    text('Test Setting'),
-    {
-      childCount: 1,
-      className: ClassNames.Label,
-      htmlFor: domId,
-      type: VirtualDomElements.Label,
-    },
-    text('Test description'),
-    {
-      childCount: 0,
-      className: ClassNames.InputBox,
-      id: domId,
-      inputType: 'url',
-      name: 'test',
-      onInput: DomEventListenerFunctions.HandleSettingInput,
-      placeholder: SettingStrings.urlValue(),
-      type: VirtualDomElements.Input,
-    },
-  ])
-})
-
-test('getItemUrlVirtualDom handles id with dots', () => {
-  const item: DisplaySettingItem = {
-    category: 'test',
-    description: 'Test description',
-    errorMessage: '',
-    hasError: false,
-    heading: 'Test Setting',
-    id: 'test.setting.url',
-    isModified: false,
-    type: SettingItemType.Url,
-    value: 'https://example.com',
-  }
-  const result = getItemUrlVirtualDom(item)
-  const domId = getInputId(item.id)
-
-  expect(result).toEqual([
-    {
-      childCount: 3,
-      className: ClassNames.SettingsItem,
-      'data-modified': false,
-      name: item.id,
-      role: AriaRoles.Group,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.SettingsItemHeading,
-      type: VirtualDomElements.H3,
-    },
-    text('Test Setting'),
-    {
-      childCount: 1,
-      className: ClassNames.Label,
-      htmlFor: domId,
-      type: VirtualDomElements.Label,
-    },
-    text('Test description'),
-    {
-      childCount: 0,
-      className: ClassNames.InputBox,
-      id: domId,
-      inputType: 'url',
-      name: 'test.setting.url',
-      onInput: DomEventListenerFunctions.HandleSettingInput,
-      placeholder: SettingStrings.urlValue(),
-      type: VirtualDomElements.Input,
-    },
-  ])
-})
-
-test('getItemUrlVirtualDom returns correct structure with different properties', () => {
-  const item: DisplaySettingItem = {
-    category: 'editor',
-    description: 'Homepage URL',
-    errorMessage: '',
-    hasError: false,
-    heading: 'Homepage',
-    id: 'homepage',
-    isModified: true,
-    type: SettingItemType.Url,
-    value: 'https://example.com',
-  }
-  const result = getItemUrlVirtualDom(item)
-  const domId = getInputId(item.id)
-
-  expect(result).toEqual([
-    {
-      childCount: 3,
-      className: ClassNames.SettingsItem,
-      'data-modified': true,
-      name: item.id,
-      role: AriaRoles.Group,
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: ClassNames.SettingsItemHeading,
-      type: VirtualDomElements.H3,
-    },
-    text('Homepage'),
-    {
-      childCount: 1,
-      className: ClassNames.Label,
-      htmlFor: domId,
-      type: VirtualDomElements.Label,
-    },
-    text('Homepage URL'),
-    {
-      childCount: 0,
-      className: ClassNames.InputBox,
-      id: domId,
-      inputType: 'url',
-      name: 'homepage',
-      onInput: DomEventListenerFunctions.HandleSettingInput,
-      placeholder: SettingStrings.urlValue(),
-      type: VirtualDomElements.Input,
-    },
   ])
 })

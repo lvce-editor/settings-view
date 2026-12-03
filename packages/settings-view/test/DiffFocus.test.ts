@@ -1,96 +1,24 @@
 import { test, expect } from '@jest/globals'
-import type { SettingsState } from '../src/parts/SettingsState/SettingsState.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { isEqual } from '../src/parts/DiffFocus/DiffFocus.ts'
 
-test('isEqual returns true when focus values are the same', () => {
-  const oldState: SettingsState = { ...createDefaultState(), focus: 5 }
-  const newState: SettingsState = {
-    ...createDefaultState(),
-    breakPointsExpanded: true,
-    breakPointsVisible: false,
-    focus: 5,
-    height: 800,
-    id: 2,
-    uri: 'different://uri',
-    width: 1200,
-    x: 100,
-    y: 200,
-  }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
-})
-
-test('isEqual returns false when focus values are different', () => {
-  const oldState: SettingsState = createDefaultState()
-  const newState: SettingsState = { ...createDefaultState(), focus: 5 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(false)
-})
-
-test('isEqual returns true for same state reference', () => {
-  const oldState: SettingsState = { ...createDefaultState(), focus: 5 }
-  const newState: SettingsState = { ...createDefaultState(), focus: 5 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
-})
-
-test('isEqual works with negative focus values', () => {
-  const oldState: SettingsState = { ...createDefaultState(), focus: -1 }
-  const newState: SettingsState = { ...createDefaultState(), focus: -1 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
-})
-
-test('isEqual works with zero focus values', () => {
-  const oldState: SettingsState = createDefaultState()
-  const newState: SettingsState = createDefaultState()
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
-})
-
-test('isEqual returns false when focus values differ by one', () => {
-  const oldState: SettingsState = createDefaultState()
-  const newState: SettingsState = { ...createDefaultState(), focus: 1 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(false)
-})
-
-test('isEqual works with large focus values', () => {
-  const oldState: SettingsState = { ...createDefaultState(), focus: 1000 }
-  const newState: SettingsState = { ...createDefaultState(), focus: 1000 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
-})
-
-test('isEqual returns false when focus values differ significantly', () => {
-  const oldState: SettingsState = createDefaultState()
-  const newState: SettingsState = { ...createDefaultState(), focus: 999 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(false)
-})
-
-test('isEqual works with decimal focus values', () => {
-  const oldState: SettingsState = { ...createDefaultState(), focus: 5.5 }
-  const newState: SettingsState = { ...createDefaultState(), focus: 5.5 }
-
-  const result = isEqual(oldState, newState)
-
-  expect(result).toBe(true)
+test.each([
+  {
+    expected: true,
+    name: 'isEqual returns true when focus values are the same',
+    next: { breakPointsExpanded: true, breakPointsVisible: false, focus: 5, height: 800, id: 2, uri: 'different://uri', width: 1200, x: 100, y: 200 },
+    previous: { focus: 5 },
+  },
+  { expected: false, name: 'isEqual returns false when focus values are different', next: { focus: 5 }, previous: {} },
+  { expected: true, name: 'isEqual returns true for same state reference', next: { focus: 5 }, previous: { focus: 5 } },
+  { expected: true, name: 'isEqual works with negative focus values', next: { focus: -1 }, previous: { focus: -1 } },
+  { expected: true, name: 'isEqual works with zero focus values', next: {}, previous: {} },
+  { expected: false, name: 'isEqual returns false when focus values differ by one', next: { focus: 1 }, previous: {} },
+  { expected: true, name: 'isEqual works with large focus values', next: { focus: 1000 }, previous: { focus: 1000 } },
+  { expected: false, name: 'isEqual returns false when focus values differ significantly', next: { focus: 999 }, previous: {} },
+  { expected: true, name: 'isEqual works with decimal focus values', next: { focus: 5.5 }, previous: { focus: 5.5 } },
+] as const)('$name', ({ expected, next, previous }) => {
+  const oldState = { ...createDefaultState(), ...previous }
+  const newState = { ...createDefaultState(), ...next }
+  expect(isEqual(oldState, newState)).toBe(expected)
 })

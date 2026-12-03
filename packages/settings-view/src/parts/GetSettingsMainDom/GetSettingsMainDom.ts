@@ -25,8 +25,13 @@ export const getSettingsMainDom = (
   itemHeight: number,
   minLineY: number,
   maxLineY: number,
-  schemaErrors: readonly SchemaError[] = [],
-  preferences: Preferences = {},
+  {
+    preferences = {},
+    schemaErrors = [],
+  }: Readonly<{
+    preferences?: Preferences
+    schemaErrors?: readonly SchemaError[]
+  }> = {},
 ): readonly VirtualDomNode[] => {
   const viewportHeight = getSettingsViewportHeight(height)
   const totalHeight = totalItemCount * itemHeight

@@ -25,7 +25,7 @@ export const getSettingItemsWithThemeOptions = async (items: readonly SettingIte
   }
   const options = [...(await getOptions())]
   const currentTheme = preferences[themeSettingId] ?? themeItem.value
-  if (options.every((option) => option.id !== currentTheme)) {
+  if (typeof currentTheme === 'string' && options.every((option) => option.id !== currentTheme)) {
     options.push({
       id: currentTheme,
       label: `${currentTheme} (Unavailable)`,

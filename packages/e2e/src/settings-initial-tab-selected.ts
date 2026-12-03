@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.initial-tab-selected'
+export const name = 'settings-initial-tab-selected'
 
 export const skip = 1 // Requires the settings-worker renderer integration.
 

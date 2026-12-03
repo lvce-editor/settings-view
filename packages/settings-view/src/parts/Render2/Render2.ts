@@ -14,6 +14,6 @@ export const render2 = (uid: number, diffResult: readonly number[]): readonly Vi
 const renderDirect = async (uid: number, commands: readonly ViewletCommand[]): Promise<readonly ViewletCommand[]> => {
   const rendererWorkerCommands = commands.filter((command) => command[0] === 'Viewlet.setFocusContext')
   const rendererProcessCommands = commands.filter((command) => command[0] !== 'Viewlet.setFocusContext')
-  const transactionId = await RendererProcess.invoke('Viewlet.queueCommands', uid, rendererProcessCommands)
+  const transactionId = await RendererProcess.invoke<number>('Viewlet.queueCommands', uid, rendererProcessCommands)
   return [...rendererWorkerCommands, ['Viewlet.commitPending', uid, transactionId]]
 }

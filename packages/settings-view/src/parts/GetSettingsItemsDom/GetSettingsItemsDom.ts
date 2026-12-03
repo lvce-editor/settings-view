@@ -38,7 +38,7 @@ export const getSettingsItemsDom = (
   topSpacerHeight = 0,
   bottomSpacerHeight = 0,
 ): readonly VirtualDomNode[] => {
-  if (items.length === 0 && searchValue && searchValue.trim()) {
+  if (searchValue && items.length === 0 && searchValue.trim()) {
     return getSettingsNoResultsDom(searchValue)
   }
   if (items.length === 0) {

@@ -84,77 +84,8 @@ test('getSettingsItemsDom shows items when items is empty but search value is on
   })
 })
 
-test('getSettingsItemsDom shows no settings matching message with special characters in search term', () => {
-  const items: readonly DisplaySettingItem[] = []
-  const searchValue = 'test@123!'
-
-  const result = getSettingsItemsDom(items, searchValue)
-
-  expect(result).toEqual([
-    {
-      childCount: 1,
-      className: 'SettingsItems',
-      onContextMenu: 'handleContextMenu',
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: 'SettingsNoResults',
-      type: VirtualDomElements.P,
-    },
-    text(SettingStrings.noSettingsMatching(searchValue)),
-  ])
-})
-
-test('getSettingsItemsDom shows no settings matching message with unicode characters in search term', () => {
-  const items: readonly DisplaySettingItem[] = []
-  const searchValue = 'café'
-
-  const result = getSettingsItemsDom(items, searchValue)
-
-  expect(result).toEqual([
-    {
-      childCount: 1,
-      className: 'SettingsItems',
-      onContextMenu: 'handleContextMenu',
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: 'SettingsNoResults',
-      type: VirtualDomElements.P,
-    },
-    text(SettingStrings.noSettingsMatching(searchValue)),
-  ])
-})
-
-test('getSettingsItemsDom shows no settings matching message with very long search term', () => {
-  const items: readonly DisplaySettingItem[] = []
-  const searchValue = 'a'.repeat(1000)
-
-  const result = getSettingsItemsDom(items, searchValue)
-
-  expect(result).toEqual([
-    {
-      childCount: 1,
-      className: 'SettingsItems',
-      onContextMenu: 'handleContextMenu',
-      type: VirtualDomElements.Div,
-    },
-    {
-      childCount: 1,
-      className: 'SettingsNoResults',
-      type: VirtualDomElements.P,
-    },
-    text(SettingStrings.noSettingsMatching(searchValue)),
-  ])
-})
-
-test('getSettingsItemsDom shows no settings matching message with single character search term', () => {
-  const items: readonly DisplaySettingItem[] = []
-  const searchValue = 'x'
-
-  const result = getSettingsItemsDom(items, searchValue)
+test.each(['test@123!', 'café', 'a'.repeat(1000), 'x'])('shows that no settings match %s', (searchValue) => {
+  const result = getSettingsItemsDom([], searchValue)
 
   expect(result).toEqual([
     {

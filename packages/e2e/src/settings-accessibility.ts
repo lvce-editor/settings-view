@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.accessibility'
+export const name = 'settings-accessibility'
 
+// This scenario requires the integrated settings page to exercise its accessibility tree.
 export const skip = 1
 
 export const test: Test = async ({ expect, Locator, SettingsView }) => {

@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.side-bar-location'
+export const name = 'settings-side-bar-location'
 
 export const test: Test = async ({ Command, expect, Locator, Main, SettingsView }) => {
   await SettingsView.show()

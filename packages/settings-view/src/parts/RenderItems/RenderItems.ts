@@ -1,9 +1,8 @@
 import type { SettingsState } from '../SettingsState/SettingsState.ts'
-import type { ViewletCommand } from '../ViewletCommand/ViewletCommand.ts'
 import { getSettingsDom } from '../GetSettingsDom/GetSettingsDom.ts'
 import { getSettingsItemsDom } from '../GetSettingsItemsDom/GetSettingsItemsDom.ts'
 
-export const renderItems = (oldState: SettingsState, newState: SettingsState): ViewletCommand => {
+export const renderItems = (oldState: SettingsState, newState: SettingsState): readonly [string, number, readonly unknown[]] => {
   const dom = getSettingsDom(newState)
   if (newState.scrollBarActive) {
     // Replace only the row container; the sibling scrollbar must keep pointer capture.

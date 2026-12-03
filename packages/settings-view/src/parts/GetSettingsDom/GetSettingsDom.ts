@@ -27,17 +27,9 @@ export const getSettingsDom = (state: SettingsState): readonly VirtualDomNode[] 
   const filteredSchemaErrors = getFilteredSchemaErrors(schemaErrors, searchValue)
   const filteredItemsCount = getFilteredItemsCount(isSchemaErrorsTab, filteredSchemaErrors.length, filteredItems.length)
   const { maxLineY, minLineY } = state
-  const mainDom = getSettingsMainDom(
-    tabs,
-    visibleItems,
-    filteredItemsCount,
-    searchValue,
-    height,
-    itemHeight,
-    minLineY,
-    maxLineY,
-    filteredSchemaErrors,
+  const mainDom = getSettingsMainDom(tabs, visibleItems, filteredItemsCount, searchValue, height, itemHeight, minLineY, maxLineY, {
     preferences,
-  )
+    schemaErrors: filteredSchemaErrors,
+  })
   return [parentNode, ...getSettingsHeaderDom(filteredItemsCount, hasSearchValue), ...mainDom]
 }

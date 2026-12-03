@@ -1,7 +1,8 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.history-previous'
+export const name = 'settings-history-previous'
 
+// Requires browser history and the settings view to persist search queries across navigation.
 export const skip = 1
 
 export const test: Test = async ({ Command, expect, Locator, SettingsView }) => {

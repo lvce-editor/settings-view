@@ -2,6 +2,7 @@ import type { VirtualDomNode } from '@lvce-editor/virtual-dom-worker'
 import { AriaRoles, text, VirtualDomElements } from '@lvce-editor/virtual-dom-worker'
 import type { SchemaError } from '../SchemaError/SchemaError.ts'
 import * as ClassNames from '../ClassNames/ClassNames.ts'
+import * as SettingStrings from '../SettingStrings/SettingStrings.ts'
 
 export const getSchemaErrorsDom = (errors: readonly SchemaError[]): readonly VirtualDomNode[] => {
   return [
@@ -20,7 +21,7 @@ export const getSchemaErrorsDom = (errors: readonly SchemaError[]): readonly Vir
         type: VirtualDomElements.Div,
       },
       text(`${error.id}: ${error.message}`),
-      text(`Source: ${error.source}`),
+      text(SettingStrings.schemaErrorSource(error.source)),
     ]),
   ]
 }

@@ -1,11 +1,5 @@
 export const clamp = (value: number, min: number, max: number): number => {
-  if (Number.isNaN(value)) {
-    return min
-  }
-  if (max < min) {
-    return min
-  }
-  if (value < min) {
+  if (Number.isNaN(value) || max < min || value < min) {
     return min
   }
   if (value > max) {

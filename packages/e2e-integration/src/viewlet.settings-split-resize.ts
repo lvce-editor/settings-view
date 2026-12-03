@@ -18,7 +18,6 @@ export const test: Test = async ({ Command, expect, Locator, Main, SettingsView 
   const components = (await Command.execute('ComponentState.getComponents')) as Array<{ displayName: string; uid: number }>
   const settingsComponent = components.find(({ displayName }) => displayName === 'Settings')
   if (!settingsComponent) throw new Error('Settings component state not found')
-  const state = (await Command.execute('ComponentState.getState', settingsComponent.uid)) as { width: number }
-  const { width } = state
+  const { width } = (await Command.execute('ComponentState.getState', settingsComponent.uid)) as { width: number }
   await expect(settings).toHaveCSS('width', `${width}px`)
 }

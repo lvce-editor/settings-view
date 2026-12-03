@@ -52,3 +52,5 @@ export const tag = (): string => I18NString.i18nString(UiStrings.Tag)
 export const unknownSettingType = (): string => I18NString.i18nString(UiStrings.UnknownSettingType)
 
 export const urlValue = (): string => I18NString.i18nString(UiStrings.UrlValue)
+
+export const schemaErrorSource = (source: string): string => I18NString.i18nString(UiStrings.SchemaErrorSource, { PH1: source })

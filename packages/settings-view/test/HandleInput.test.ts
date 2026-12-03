@@ -4,35 +4,10 @@ import { handleInput } from '../src/parts/HandleInput/HandleInput.ts'
 import * as InputName from '../src/parts/InputName/InputName.ts'
 import * as SettingItemType from '../src/parts/SettingItemType/SettingItemType.ts'
 
-test('handleInput updates searchValue with empty string', () => {
+test.each(['', 'test search', 'search with & < > " \' chars', 'search123'])('updates the search to %s', (value) => {
   const state = createDefaultState()
-  const result = handleInput(state, '')
-
-  expect(result.searchValue).toBe('')
-  expect(result).not.toBe(state)
-})
-
-test('handleInput updates searchValue with simple text', () => {
-  const state = createDefaultState()
-  const result = handleInput(state, 'test search')
-
-  expect(result.searchValue).toBe('test search')
-  expect(result).not.toBe(state)
-})
-
-test('handleInput updates searchValue with special characters', () => {
-  const state = createDefaultState()
-  const result = handleInput(state, 'search with & < > " \' chars')
-
-  expect(result.searchValue).toBe('search with & < > " \' chars')
-  expect(result).not.toBe(state)
-})
-
-test('handleInput updates searchValue with numbers', () => {
-  const state = createDefaultState()
-  const result = handleInput(state, 'search123')
-
-  expect(result.searchValue).toBe('search123')
+  const result = handleInput(state, value)
+  expect(result.searchValue).toBe(value)
   expect(result).not.toBe(state)
 })
 
@@ -51,14 +26,6 @@ test('handleInput preserves other state properties', () => {
   expect(result.focus).toBe(42)
   expect(result.height).toBe(100)
   expect(result).not.toBe(stateWithCustomValues)
-})
-
-test('handleInput handles empty string value', () => {
-  const state = createDefaultState()
-  const result = handleInput(state, '')
-
-  expect(result.searchValue).toBe('')
-  expect(result).not.toBe(state)
 })
 
 test('handleInput updates filteredItems when search value changes', () => {
@@ -166,7 +133,7 @@ test('handleInput filters across all items, not only visible ones', () => {
   // Only first item is visible with height=100 & itemHeight=100, but we search for a high index
   const result = handleInput(stateWithItems, 'Setting 95')
 
-  expect(result.filteredItems.some((x: any) => x.id === 'id-95')).toBe(true)
+  expect(result.filteredItems.some((item) => item.id === 'id-95')).toBe(true)
   expect(result.filteredItems.length).toBeGreaterThan(0)
 })
 

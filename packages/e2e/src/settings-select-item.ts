@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.select-item'
+export const name = 'settings-select-item'
 
 export const skip = 1 // Requires the settings-worker renderer integration.
 

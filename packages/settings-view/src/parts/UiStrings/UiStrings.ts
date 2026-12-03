@@ -21,3 +21,5 @@ export const StringValue = 'string value'
 export const Tag = 'Tag'
 export const UnknownSettingType = 'Unknown setting type'
 export const UrlValue = 'URL value'
+
+export const SchemaErrorSource = 'Source: {PH1}'

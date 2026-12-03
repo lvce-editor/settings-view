@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.simple-browser-array'
+export const name = 'settings-simple-browser-array'
 
 export const skip = 1 // Requires LVCE built-in settings contributions.
 

@@ -3,11 +3,11 @@ import { RendererWorker } from '@lvce-editor/rpc-registry'
 import * as RendererProcess from '../RendererProcess/RendererProcess.ts'
 
 export const handleMessagePort = async (
-  port: any,
+  port: Parameters<typeof PlainMessagePortRpc.create>[0]['messagePort'],
   viewletCommandMap: Readonly<Record<string, unknown>>,
   setAsRendererProcess = true,
 ): Promise<void> => {
-  const executeViewletCommand = async (uid: number, command: string, ...args: readonly any[]): Promise<void> => {
+  const executeViewletCommand = async (uid: number, command: string, ...args: readonly unknown[]): Promise<void> => {
     const fn = viewletCommandMap[`Settings.${command}`]
     if (typeof fn !== 'function') {
       throw new TypeError(`Viewlet command not found: ${command}`)

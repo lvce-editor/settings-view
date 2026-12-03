@@ -1,6 +1,6 @@
 import type { Test } from '@lvce-editor/test-with-playwright'
 
-export const name = 'settings.search-camel-case-id'
+export const name = 'settings-search-camel-case-id'
 
 export const skip = 1 // Requires the settings-worker renderer integration.
 

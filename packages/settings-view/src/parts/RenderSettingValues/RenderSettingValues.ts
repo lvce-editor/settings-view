@@ -12,18 +12,15 @@ const enabledTypes: readonly number[] = [
   SettingItemType.Color,
 ]
 
-const getInputValue = (type: number, value: any): any => {
-  if (type === SettingItemType.Array) {
-    return JSON.stringify(value)
-  }
-  if (type === SettingItemType.Object) {
+const getInputValue = (type: number, value: unknown): unknown => {
+  if (type === SettingItemType.Array || type === SettingItemType.Object) {
     return JSON.stringify(value)
   }
   return value
 }
 
-const getEnumInputValue = (item: SettingsState['filteredItems'][number], value: any): any => {
-  if (item.type !== SettingItemType.Enum || typeof value !== 'string') {
+const getEnumInputValue = (item: SettingsState['filteredItems'][number], value: unknown): unknown => {
+  if (typeof value !== 'string' || item.type !== SettingItemType.Enum) {
     return value
   }
   const legacyPrefix = `${item.id.split('.', 1)[0]}.`

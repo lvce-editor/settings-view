@@ -11,7 +11,7 @@ export interface SettingItem {
   readonly id: string
   readonly options?: readonly SettingItemOption[]
   readonly type: number
-  readonly validate?: (value: any) => string
+  readonly validate?: (value: unknown) => string
   readonly validationId?: number
-  readonly value: any // TODO support different value types
+  readonly value: unknown
 }

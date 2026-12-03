@@ -1,6 +1,5 @@
 import { test, expect } from '@jest/globals'
 import type { SettingsState } from '../src/parts/SettingsState/SettingsState.ts'
-import type { ViewletCommand } from '../src/parts/ViewletCommand/ViewletCommand.ts'
 import { createDefaultState } from '../src/parts/CreateDefaultState/CreateDefaultState.ts'
 import { renderItems } from '../src/parts/RenderItems/RenderItems.ts'
 
@@ -8,7 +7,7 @@ test('renderItems returns correct ViewletCommand with default state', () => {
   const oldState = createDefaultState()
   const newState = createDefaultState()
 
-  const result: ViewletCommand = renderItems(oldState, newState)
+  const result = renderItems(oldState, newState)
 
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(newState.id)
@@ -23,7 +22,7 @@ test('renderItems returns correct ViewletCommand with custom id', () => {
     id: 123,
   }
 
-  const result: ViewletCommand = renderItems(oldState, newState)
+  const result = renderItems(oldState, newState)
 
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(123)
@@ -39,7 +38,7 @@ test('renderItems returns correct ViewletCommand with search value', () => {
     searchValue: 'test search',
   }
 
-  const result: ViewletCommand = renderItems(oldState, newState)
+  const result = renderItems(oldState, newState)
 
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(456)
@@ -59,7 +58,7 @@ test('renderItems ignores oldState and only uses newState', () => {
     searchValue: 'new search',
   }
 
-  const result: ViewletCommand = renderItems(oldState, newState)
+  const result = renderItems(oldState, newState)
 
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(111)
@@ -75,7 +74,7 @@ test('renderItems returns correct ViewletCommand with empty search value', () =>
     searchValue: '',
   }
 
-  const result: ViewletCommand = renderItems(oldState, newState)
+  const result = renderItems(oldState, newState)
 
   expect(result[0]).toBe('Viewlet.setDom2')
   expect(result[1]).toBe(789)

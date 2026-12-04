@@ -8,7 +8,7 @@ const themeSettingId = 'workbench.colorTheme'
 const getOptions = async (): Promise<readonly { id: string; label: string }[]> => {
   let themeNames: readonly string[]
   try {
-    themeNames = await RendererWorker.invoke('ColorTheme.getColorThemeNames')
+    themeNames = await RendererWorker.getColorThemeNames()
   } catch {
     return []
   }

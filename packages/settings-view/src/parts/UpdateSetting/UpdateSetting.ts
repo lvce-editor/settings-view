@@ -8,7 +8,7 @@ export const updateSetting = async (state: SettingsState, name: string, value: u
   const newState = handleSettingUpdate(state, name, value, inputSource)
   if (inputSource === User && newState !== state) {
     if (name === 'workbench.colorTheme') {
-      await RendererWorker.invoke('ColorTheme.setColorTheme', value)
+      await RendererWorker.setColorTheme(value as string)
     } else if (name === 'workbench.sideBarLocation') {
       const command = value === 'left' ? 'Layout.moveSideBarLeft' : 'Layout.moveSideBarRight'
       await RendererWorker.invoke('Application.executeForView', id, command)

@@ -15,6 +15,18 @@ const parseObjectValue = (value: string): Record<string, unknown> | undefined =>
   }
 }
 
+const parseArrayValue = (value: string): readonly unknown[] | undefined => {
+  try {
+    const parsedValue = JSON.parse(value)
+    if (!Array.isArray(parsedValue)) {
+      return undefined
+    }
+    return parsedValue
+  } catch {
+    return undefined
+  }
+}
+
 export const handleSettingInput = async (state: SettingsState, name: string, value: string, inputSource = User): Promise<SettingsState> => {
   const { items } = state
 
@@ -22,15 +34,11 @@ export const handleSettingInput = async (state: SettingsState, name: string, val
   const settingItem = items.find((item) => item.id === name)
 
   if (settingItem && settingItem.type === SettingItemType.Array) {
-    try {
-      const arrayValue = JSON.parse(value)
-      if (!Array.isArray(arrayValue)) {
-        return state
-      }
-      return updateSetting(state, name, arrayValue, inputSource)
-    } catch {
+    const arrayValue = parseArrayValue(value)
+    if (!arrayValue) {
       return state
     }
+    return updateSetting(state, name, arrayValue, inputSource)
   }
 
   if (settingItem && settingItem.type === SettingItemType.Object) {

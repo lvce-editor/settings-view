@@ -20,7 +20,7 @@ export const filter = (): string => 'Filter'
 export const language = (): string => I18NString.i18nString(UiStrings.Language)
 
 export const matchingSettings = (count: number): string => {
-  return I18NString.i18nString(UiStrings.MatchingSettings, { PH1: count.toString() })
+  return I18NString.i18nString(UiStrings.MatchingSettings, { PH1: String(count) })
 }
 
 export const modified = (): string => I18NString.i18nString(UiStrings.Modified)

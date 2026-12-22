@@ -20,7 +20,7 @@ test('getOptionDom returns correct DOM structure for normal option', () => {
     text('Option 1'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getOptionDom returns correct DOM structure for option with empty label', () => {
@@ -40,7 +40,7 @@ test('getOptionDom returns correct DOM structure for option with empty label', (
     text(''),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getOptionDom returns correct DOM structure for option with special characters', () => {
@@ -60,7 +60,7 @@ test('getOptionDom returns correct DOM structure for option with special charact
     text('Option with & < > " \' chars'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getOptionDom returns correct DOM structure for option with numeric id', () => {
@@ -80,7 +80,7 @@ test('getOptionDom returns correct DOM structure for option with numeric id', ()
     text('Numeric Option'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getOptionDom returns correct DOM structure for option with long label', () => {
@@ -100,7 +100,7 @@ test('getOptionDom returns correct DOM structure for option with long label', ()
     text('This is a very long option label that might wrap to multiple lines in the UI'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getOptionDom maintains consistent structure for multiple options', () => {
@@ -113,7 +113,7 @@ test('getOptionDom maintains consistent structure for multiple options', () => {
   for (const option of options) {
     const result = getOptionDom(option)
 
-    expect(result).toEqual([
+    expect(result).toStrictEqual([
       {
         childCount: 1,
         type: VirtualDomElements.Option,

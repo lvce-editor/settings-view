@@ -19,7 +19,7 @@ test('getMenuEntries2 returns an enabled reset entry for a modified setting', ()
   }
   const result = getMenuEntries2(state, { menuId: MenuEntryId.Settings, settingId: 'editor.fontSize' })
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       args: ['editor.fontSize'],
       command: 'Settings.resetSetting',

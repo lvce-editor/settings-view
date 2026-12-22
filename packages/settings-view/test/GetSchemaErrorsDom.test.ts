@@ -10,7 +10,7 @@ test('renders schema error details', () => {
     },
   ])
 
-  expect(dom).toEqual([
+  expect(dom).toStrictEqual([
     expect.objectContaining({ childCount: 1, className: 'SettingsSchemaErrors' }),
     expect.objectContaining({ childCount: 2, className: 'SettingsSchemaError', name: 'example.setting' }),
     expect.objectContaining({ text: 'example.setting: setting has unknown type invalid' }),

@@ -11,7 +11,7 @@ test('computeScrollBar: no items -> full height, top 0', () => {
 
   const result: ScrollBarMetrics = computeScrollBar(height, totalItemCount, itemHeight, scrollOffset, scrollBarMinHeight)
 
-  expect(result).toEqual({ thumbHeight: 600, thumbTop: 0 })
+  expect(result).toStrictEqual({ thumbHeight: 600, thumbTop: 0 })
 })
 
 test('computeScrollBar: enforces minimum thumb height', () => {

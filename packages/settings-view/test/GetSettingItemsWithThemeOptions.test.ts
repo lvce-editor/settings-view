@@ -19,7 +19,7 @@ test('getSettingItemsWithThemeOptions adds discovered themes and preserves an un
   const result = await getSettingItemsWithThemeOptions(items, { 'workbench.colorTheme': 'removed-theme' })
 
   expect(invoke).toHaveBeenCalledWith('ColorTheme.getColorThemeNames')
-  expect(result[0].options).toEqual([
+  expect(result[0].options).toStrictEqual([
     { id: 'slime', label: 'slime' },
     { id: 'cobalt2', label: 'cobalt2' },
     { id: 'removed-theme', label: 'removed-theme (Unavailable)' },
@@ -40,7 +40,7 @@ test('getSettingItemsWithThemeOptions leaves unrelated rows unchanged', async ()
 
   const result = await getSettingItemsWithThemeOptions([item], {})
 
-  expect(result).toEqual([item])
+  expect(result).toStrictEqual([item])
 })
 
 test('getSettingItemsWithThemeOptions does not duplicate the selected available theme', async () => {
@@ -59,7 +59,7 @@ test('getSettingItemsWithThemeOptions does not duplicate the selected available 
 
   const result = await getSettingItemsWithThemeOptions(items, { 'workbench.colorTheme': 'cobalt2' })
 
-  expect(result[0].options).toEqual([
+  expect(result[0].options).toStrictEqual([
     { id: 'slime', label: 'slime' },
     { id: 'cobalt2', label: 'cobalt2' },
   ])
@@ -101,5 +101,5 @@ test('getSettingItemsWithThemeOptions preserves the current theme if discovery i
 
   const result = await getSettingItemsWithThemeOptions(items, { 'workbench.colorTheme': 'removed-theme' })
 
-  expect(result[0].options).toEqual([{ id: 'removed-theme', label: 'removed-theme (Unavailable)' }])
+  expect(result[0].options).toStrictEqual([{ id: 'removed-theme', label: 'removed-theme (Unavailable)' }])
 })

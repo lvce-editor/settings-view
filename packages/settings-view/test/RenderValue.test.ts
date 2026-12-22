@@ -14,7 +14,7 @@ test('renderValue returns correct ViewletCommand with search value', () => {
 
   const result: ViewletCommand = renderValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 123, 'SettingsSearch', 'test search'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 123, 'SettingsSearch', 'test search'])
 })
 
 test('renderValue returns correct ViewletCommand with empty search value', () => {
@@ -27,7 +27,7 @@ test('renderValue returns correct ViewletCommand with empty search value', () =>
 
   const result: ViewletCommand = renderValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 456, 'SettingsSearch', ''])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 456, 'SettingsSearch', ''])
 })
 
 test('renderValue returns correct ViewletCommand with special characters in search value', () => {
@@ -40,7 +40,7 @@ test('renderValue returns correct ViewletCommand with special characters in sear
 
   const result: ViewletCommand = renderValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 789, 'SettingsSearch', 'test@#$%^&*()'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 789, 'SettingsSearch', 'test@#$%^&*()'])
 })
 
 test('renderValue ignores oldState and only uses newState', () => {
@@ -57,5 +57,5 @@ test('renderValue ignores oldState and only uses newState', () => {
 
   const result: ViewletCommand = renderValue(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setValueByName', 111, 'SettingsSearch', 'new search value'])
+  expect(result).toStrictEqual(['Viewlet.setValueByName', 111, 'SettingsSearch', 'new search value'])
 })

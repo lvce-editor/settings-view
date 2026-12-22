@@ -6,6 +6,6 @@ test('filters schema errors by id, message, and source', () => {
     { id: 'one.setting', message: 'unknown type', source: 'First Extension' },
     { id: 'two.setting', message: 'missing value', source: 'Second Extension' },
   ]
-  expect(getFilteredSchemaErrors(errors, 'second extension')).toEqual([errors[1]])
+  expect(getFilteredSchemaErrors(errors, 'second extension')).toStrictEqual([errors[1]])
   expect(getFilteredSchemaErrors(errors, '')).toBe(errors)
 })

@@ -66,7 +66,7 @@ test('loadContent should return state with tabs loaded when savedState is null',
   const result = await loadContent(initialState, savedState)
 
   expect(result.inputSource).toBe(Script)
-  expect(result.tabs).toEqual([
+  expect(result.tabs).toStrictEqual([
     { id: 'text-editor', label: 'Text Editor', selected: false },
     { id: 'workbench', label: 'Workbench', selected: false },
     { id: 'window', label: 'Window', selected: false },
@@ -82,7 +82,7 @@ test('loadContent should return state with tabs loaded when savedState is null',
   expect(Array.isArray(result.filteredItems)).toBe(true)
   expect(result.searchValue).toBe('')
   expect(result.scrollOffset).toBe(0)
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -185,7 +185,7 @@ test('loadContent should restore history from savedState', async () => {
 
   const result = await loadContent(initialState, savedState)
 
-  expect(result.history).toEqual(['search1', 'search2', 'search3'])
+  expect(result.history).toStrictEqual(['search1', 'search2', 'search3'])
   expect(result.historyIndex).toBe(1)
 })
 
@@ -241,8 +241,8 @@ test('loadContent should use preferences from RendererWorker', async () => {
 
   const result = await loadContent(initialState, savedState)
 
-  expect(result.preferences).toEqual(preferences)
-  expect(result.modifiedSettings).toEqual({
+  expect(result.preferences).toStrictEqual(preferences)
+  expect({ ...result.modifiedSettings }).toStrictEqual({
     'editor.fontSize': true,
     'editor.wordWrap': true,
   })
@@ -274,7 +274,7 @@ test('loadContent should load setting items and preferences in parallel', async 
 
   await loadContent(createDefaultState(), null)
 
-  expect(events).toEqual(['items-started', 'preferences-started', 'items-finished'])
+  expect(events).toStrictEqual(['items-started', 'preferences-started', 'items-finished'])
 })
 
 test('loadContent should handle empty preferences', async () => {
@@ -286,8 +286,8 @@ test('loadContent should handle empty preferences', async () => {
 
   const result = await loadContent(initialState, savedState)
 
-  expect(result.preferences).toEqual({})
-  expect(result.modifiedSettings).toEqual({})
+  expect(result.preferences).toStrictEqual({})
+  expect({ ...result.modifiedSettings }).toStrictEqual({})
 })
 
 test('loadContent should filter items based on searchValue and tabId', async () => {
@@ -319,6 +319,6 @@ test('loadContent should handle RPC error and return empty preferences', async (
 
   const result = await loadContent(initialState, savedState)
 
-  expect(result.preferences).toEqual({})
-  expect(result.modifiedSettings).toEqual({})
+  expect(result.preferences).toStrictEqual({})
+  expect({ ...result.modifiedSettings }).toStrictEqual({})
 })

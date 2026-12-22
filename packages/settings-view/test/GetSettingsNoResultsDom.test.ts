@@ -7,7 +7,7 @@ import * as SettingStrings from '../src/parts/SettingStrings/SettingStrings.ts'
 test.each(['test search', '', 'test & special < > " characters'])('renders the no results view for %s', (searchValue) => {
   const result = GetSettingsNoResultsDom.getSettingsNoResultsDom(searchValue)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.SettingsItems,

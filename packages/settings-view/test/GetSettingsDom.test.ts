@@ -10,7 +10,7 @@ test('getSettingsDom returns correct structure', () => {
   const result = getSettingsDom(state)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: mergeClassNames(ClassNames.Viewlet, ClassNames.Settings),
     type: VirtualDomElements.Div,
@@ -28,7 +28,7 @@ test('getSettingsDom passes searchValue to main component', () => {
   expect(result.length).toBeGreaterThan(0)
   // The searchValue should be passed through to the main component
   // We can verify this by checking that the structure is correct
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: mergeClassNames(ClassNames.Viewlet, ClassNames.Settings),
     type: VirtualDomElements.Div,
@@ -44,7 +44,7 @@ test('getSettingsDom handles empty searchValue', () => {
   const result = getSettingsDom(stateWithEmptySearch)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: mergeClassNames(ClassNames.Viewlet, ClassNames.Settings),
     type: VirtualDomElements.Div,
@@ -60,7 +60,7 @@ test('getSettingsDom handles whitespace-only searchValue', () => {
   const result = getSettingsDom(stateWithWhitespaceSearch)
 
   expect(result.length).toBeGreaterThan(0)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: mergeClassNames(ClassNames.Viewlet, ClassNames.Settings),
     type: VirtualDomElements.Div,

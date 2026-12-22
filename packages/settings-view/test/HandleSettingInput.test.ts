@@ -32,7 +32,7 @@ test('handleSettingInput parses array settings from JSON', async () => {
 
   const result = await handleSettingInput(state, 'simpleBrowser.shortcuts', '["ctrl+p", "ctrl+b"]', Script)
 
-  expect(result.preferences['simpleBrowser.shortcuts']).toEqual(['ctrl+p', 'ctrl+b'])
+  expect(result.preferences['simpleBrowser.shortcuts']).toStrictEqual(['ctrl+p', 'ctrl+b'])
 })
 
 test.each(['invalid', '{}'])('handleSettingInput ignores invalid array value %s', async (value) => {
@@ -54,7 +54,7 @@ test('handleSettingInput parses object settings from JSON', async () => {
 
   const result = await handleSettingInput(state, 'git.remoteHosts', '{"github.com":"https://example.com"}', Script)
 
-  expect(result.preferences['git.remoteHosts']).toEqual({ 'github.com': 'https://example.com' })
+  expect(result.preferences['git.remoteHosts']).toStrictEqual({ 'github.com': 'https://example.com' })
   expect(result.modifiedSettings['git.remoteHosts']).toBe(true)
 })
 

@@ -25,7 +25,7 @@ test('getSettingsItemsDom returns items when items array is not empty', () => {
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(7) // 1 container div + 6 item elements
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -40,18 +40,18 @@ test('getSettingsItemsDom shows no settings matching message when items is empty
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(3)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 1,
     className: 'SettingsNoResults',
     type: VirtualDomElements.P,
   })
-  expect(result[2]).toEqual(text(SettingStrings.noSettingsMatching(searchValue)))
+  expect(result[2]).toStrictEqual(text(SettingStrings.noSettingsMatching(searchValue)))
 })
 
 test('getSettingsItemsDom shows items when items is empty but search value is empty', () => {
@@ -61,7 +61,7 @@ test('getSettingsItemsDom shows items when items is empty but search value is em
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -76,7 +76,7 @@ test('getSettingsItemsDom shows items when items is empty but search value is on
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -87,7 +87,7 @@ test('getSettingsItemsDom shows items when items is empty but search value is on
 test.each(['test@123!', 'café', 'a'.repeat(1000), 'x'])('shows that no settings match %s', (searchValue) => {
   const result = getSettingsItemsDom([], searchValue)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'SettingsItems',
@@ -133,7 +133,7 @@ test('getSettingsItemsDom handles multiple items correctly', () => {
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(13) // 1 container div + 12 item elements (6 per item)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 2,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -158,7 +158,7 @@ test('getSettingsItemsDom adds virtual spacers around visible items', () => {
 
   const result = getSettingsItemsDom(items, '', {}, 200, 300)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 3,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -196,7 +196,7 @@ test('getSettingsItemsDom handles empty string search values', () => {
   const result = getSettingsItemsDom(items, searchValue)
 
   expect(result).toHaveLength(1)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 0,
     className: 'SettingsItems',
     onContextMenu: 'handleContextMenu',
@@ -210,7 +210,7 @@ test('getSettingsItemsDom handles search value with leading and trailing whitesp
 
   const result = getSettingsItemsDom(items, searchValue)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'SettingsItems',
@@ -232,7 +232,7 @@ test('getSettingsItemsDom handles search value with newlines and tabs', () => {
 
   const result = getSettingsItemsDom(items, searchValue)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: 'SettingsItems',

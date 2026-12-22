@@ -21,5 +21,5 @@ test('getSettingItems loads serializable items from the settings worker', async 
   const items = await getSettingItems()
 
   expect(items).toBe(expected)
-  expect(mockRpc.invocations).toEqual([['SettingsWorker.getSettingsItems2']])
+  expect(mockRpc.invocations).toStrictEqual([['SettingsWorker.getSettingsItems2']])
 })

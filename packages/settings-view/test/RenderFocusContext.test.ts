@@ -11,7 +11,7 @@ test('renderFocusContext returns correct ViewletCommand', () => {
 
   const result: ViewletCommand = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
 })
 
 test('renderFocusContext returns same command regardless of oldState', () => {
@@ -24,7 +24,7 @@ test('renderFocusContext returns same command regardless of oldState', () => {
 
   const result: ViewletCommand = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
 })
 
 test('renderFocusContext returns same command regardless of newState', () => {
@@ -37,7 +37,7 @@ test('renderFocusContext returns same command regardless of newState', () => {
 
   const result: ViewletCommand = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
 })
 
 test('renderFocusContext returns same command with different states', () => {
@@ -54,5 +54,5 @@ test('renderFocusContext returns same command with different states', () => {
 
   const result: ViewletCommand = RenderFocusContext.renderFocusContext(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
+  expect(result).toStrictEqual(['Viewlet.setFocusContext', WhenExpression.FocusSettingsInput])
 })

@@ -15,7 +15,7 @@ test('updateSetting persists user edits through the renderer preferences API', a
   const { id } = state
   const result = await updateSetting(state, 'editor.fontFamily', 'serif', User)
 
-  expect(result.preferences).toEqual({ 'editor.fontFamily': 'serif', 'editor.fontSize': 15 })
+  expect(result.preferences).toStrictEqual({ 'editor.fontFamily': 'serif', 'editor.fontSize': 15 })
   expect(invoke).toHaveBeenCalledWith('Application.executeForView', id, 'Preferences.update', { 'editor.fontFamily': 'serif' })
 })
 
@@ -35,6 +35,6 @@ test('updateSetting applies and persists color theme selections through the colo
 
   const result = await updateSetting(state, 'workbench.colorTheme', 'cobalt2', User)
 
-  expect(result.preferences).toEqual({ 'workbench.colorTheme': 'cobalt2' })
+  expect(result.preferences).toStrictEqual({ 'workbench.colorTheme': 'cobalt2' })
   expect(invoke).toHaveBeenCalledWith('ColorTheme.setColorTheme', 'cobalt2')
 })

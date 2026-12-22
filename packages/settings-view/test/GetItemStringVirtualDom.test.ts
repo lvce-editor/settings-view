@@ -23,7 +23,7 @@ test('getItemStringVirtualDom returns virtual DOM without error when no validati
   const result = getItemStringVirtualDom(item)
   const domId = getInputId(item.id)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,
@@ -72,7 +72,7 @@ test('getItemStringVirtualDom returns virtual DOM with error when validation fai
   const result = getItemStringVirtualDom(item)
   const domId = getInputId(item.id)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.SettingsItem,

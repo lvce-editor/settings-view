@@ -84,7 +84,7 @@ test('handleInputBlur preserves all state properties', () => {
   expect(result.width).toBe(1200)
   expect(result.scrollOffset).toBe(100)
   expect(result.deltaY).toBe(50)
-  expect(result.history).toEqual(['prev1', 'prev2'])
+  expect(result.history).toStrictEqual(['prev1', 'prev2'])
   expect(result.historyIndex).toBe(1)
   expect(result).not.toBe(state)
 })

@@ -10,7 +10,7 @@ test('getUpdatedTabs selects the first tab when clicked', () => {
 
   const result = getUpdatedTabs(tabs, 'tab-1')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: true },
     { id: 'tab-2', label: 'Tab 2', selected: false },
     { id: 'tab-3', label: 'Tab 3', selected: false },
@@ -26,7 +26,7 @@ test('getUpdatedTabs selects the middle tab when clicked', () => {
 
   const result = getUpdatedTabs(tabs, 'tab-2')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-2', label: 'Tab 2', selected: true },
     { id: 'tab-3', label: 'Tab 3', selected: false },
@@ -42,7 +42,7 @@ test('getUpdatedTabs selects the last tab when clicked', () => {
 
   const result = getUpdatedTabs(tabs, 'tab-3')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-2', label: 'Tab 2', selected: false },
     { id: 'tab-3', label: 'Tab 3', selected: true },
@@ -59,7 +59,7 @@ test('getUpdatedTabs returns original tabs when clicked tab is already selected'
   const result = getUpdatedTabs(tabs, 'tab-2')
 
   expect(result).toBe(tabs)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-2', label: 'Tab 2', selected: true },
     { id: 'tab-3', label: 'Tab 3', selected: false },
@@ -76,7 +76,7 @@ test('getUpdatedTabs returns original tabs when first tab is already selected', 
   const result = getUpdatedTabs(tabs, 'tab-1')
 
   expect(result).toBe(tabs)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: true },
     { id: 'tab-2', label: 'Tab 2', selected: false },
     { id: 'tab-3', label: 'Tab 3', selected: false },
@@ -93,7 +93,7 @@ test('getUpdatedTabs returns original tabs when last tab is already selected', (
   const result = getUpdatedTabs(tabs, 'tab-3')
 
   expect(result).toBe(tabs)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-2', label: 'Tab 2', selected: false },
     { id: 'tab-3', label: 'Tab 3', selected: true },
@@ -108,7 +108,7 @@ test('getUpdatedTabs handles non-existent tab id', () => {
 
   const result = getUpdatedTabs(tabs, 'non-existent-tab')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-2', label: 'Tab 2', selected: false },
   ])
@@ -119,7 +119,7 @@ test('getUpdatedTabs handles empty tabs array', () => {
 
   const result = getUpdatedTabs(tabs, 'any-tab')
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getUpdatedTabs handles single tab', () => {
@@ -127,7 +127,7 @@ test('getUpdatedTabs handles single tab', () => {
 
   const result = getUpdatedTabs(tabs, 'single-tab')
 
-  expect(result).toEqual([{ id: 'single-tab', label: 'Single Tab', selected: true }])
+  expect(result).toStrictEqual([{ id: 'single-tab', label: 'Single Tab', selected: true }])
 })
 
 test('getUpdatedTabs returns original tabs when single tab is already selected', () => {
@@ -136,7 +136,7 @@ test('getUpdatedTabs returns original tabs when single tab is already selected',
   const result = getUpdatedTabs(tabs, 'single-tab')
 
   expect(result).toBe(tabs)
-  expect(result).toEqual([{ id: 'single-tab', label: 'Single Tab', selected: true }])
+  expect(result).toStrictEqual([{ id: 'single-tab', label: 'Single Tab', selected: true }])
 })
 
 test('getUpdatedTabs handles case-sensitive matching', () => {
@@ -147,7 +147,7 @@ test('getUpdatedTabs handles case-sensitive matching', () => {
 
   const result = getUpdatedTabs(tabs, 'tab-1-lower')
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     { id: 'tab-1', label: 'Tab 1', selected: false },
     { id: 'tab-1-lower', label: 'tab 1', selected: true },
   ])

@@ -8,11 +8,11 @@ test('launchSettingsWorker connects lazily through the renderer worker', async (
   })
 
   const rpc = await LaunchSettingsWorker.launchSettingsWorker()
-  expect(mockRpc.invocations).toEqual([])
+  expect(mockRpc.invocations).toStrictEqual([])
 
   await Promise.resolve(rpc.send('SettingsWorker.getSettingsItems2'))
 
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['SendMessagePortToExtensionHostWorker.sendMessagePortToSettingsWorker', expect.anything(), 'HandleMessagePort.handleMessagePort', 0],
   ])
   await rpc.dispose()

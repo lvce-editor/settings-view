@@ -7,7 +7,7 @@ import * as SettingStrings from '../src/parts/SettingStrings/SettingStrings.ts'
 test.each([5, 0, 1000])('renders a count of %i while filtering', (filteredSettingsCount) => {
   const result = GetSettingsInputBadgeDom.getSettingsInputBadgeDom(filteredSettingsCount, true)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.InputBadge,

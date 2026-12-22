@@ -20,7 +20,7 @@ test('getItemUnknownVirtualDom returns correct virtual DOM structure', () => {
   }
   const result = getItemUnknownVirtualDom(item)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.SettingsItem,

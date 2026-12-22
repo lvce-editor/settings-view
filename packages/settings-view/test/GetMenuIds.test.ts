@@ -3,5 +3,5 @@ import { MenuEntryId } from '@lvce-editor/constants'
 import { getMenuIds } from '../src/parts/GetMenuIds/GetMenuIds.ts'
 
 test('getMenuIds includes settings filter and item menus', () => {
-  expect(getMenuIds()).toEqual([MenuEntryId.SettingsFilter, MenuEntryId.Settings])
+  expect(getMenuIds()).toStrictEqual([MenuEntryId.SettingsFilter, MenuEntryId.Settings])
 })

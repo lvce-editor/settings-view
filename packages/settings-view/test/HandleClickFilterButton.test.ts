@@ -14,7 +14,9 @@ test('handleClickFilterButton uses pointer coordinates', async () => {
   const result = await handleClickFilterButton(state, 100, 200)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 123, MenuEntryId.SettingsFilter, 100, 200, { menuId: MenuEntryId.SettingsFilter }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['ContextMenu.show2', 123, MenuEntryId.SettingsFilter, 100, 200, { menuId: MenuEntryId.SettingsFilter }],
+  ])
 })
 
 test('handleClickFilterButton derives the filter-button position for keyboard clicks', async () => {
@@ -32,5 +34,7 @@ test('handleClickFilterButton derives the filter-button position for keyboard cl
   const result = await handleClickFilterButton(state, 0, 0)
 
   expect(result).toBe(state)
-  expect(mockRpc.invocations).toEqual([['ContextMenu.show2', 456, MenuEntryId.SettingsFilter, 866, 227, { menuId: MenuEntryId.SettingsFilter }]])
+  expect(mockRpc.invocations).toStrictEqual([
+    ['ContextMenu.show2', 456, MenuEntryId.SettingsFilter, 866, 227, { menuId: MenuEntryId.SettingsFilter }],
+  ])
 })

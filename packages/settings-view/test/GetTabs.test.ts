@@ -19,5 +19,5 @@ test('getTabs loads tabs from the settings worker', async () => {
   const result = await getTabs()
 
   expect(result).toBe(expected)
-  expect(mockRpc.invocations).toEqual([['SettingsWorker.getTabs']])
+  expect(mockRpc.invocations).toStrictEqual([['SettingsWorker.getTabs']])
 })

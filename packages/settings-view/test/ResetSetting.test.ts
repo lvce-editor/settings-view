@@ -30,8 +30,8 @@ test('resetSetting restores the default value and modified status', () => {
 
   const result = resetSetting(state, 'editor.fontSize')
 
-  expect(result.preferences).toEqual({})
-  expect(result.modifiedSettings).toEqual({})
+  expect(result.preferences).toStrictEqual({})
+  expect(result.modifiedSettings).toStrictEqual({})
   expect(result.filteredItems[0]).toMatchObject({ id: 'editor.fontSize', isModified: false, value: 15 })
   expect(result.inputSource).toBe(Script)
 })
@@ -45,8 +45,8 @@ test('resetSetting preserves other modified settings', () => {
 
   const result = resetSetting(state, 'editor.fontSize')
 
-  expect(result.preferences).toEqual({ 'editor.fontFamily': 'Fira Code' })
-  expect(result.modifiedSettings).toEqual({ 'editor.fontFamily': true })
+  expect(result.preferences).toStrictEqual({ 'editor.fontFamily': 'Fira Code' })
+  expect(result.modifiedSettings).toStrictEqual({ 'editor.fontFamily': true })
 })
 
 test('resetSetting returns the same state for an unmodified setting', () => {

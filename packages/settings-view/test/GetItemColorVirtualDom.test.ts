@@ -23,7 +23,7 @@ test('getItemColorVirtualDom returns virtual DOM without error when no validatio
   const result = getItemColorVirtualDom(item)
   const domId = 'test\\.color'
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 2,
       className: ClassNames.SettingsItem,
@@ -78,7 +78,7 @@ test('getItemColorVirtualDom returns virtual DOM with error when validation fail
   const result = getItemColorVirtualDom(item)
   const domId = 'test\\.color'
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,
@@ -167,7 +167,7 @@ test('getItemColorVirtualDom keeps the following boolean setting as a sibling ro
 
   expect(index).toBe(nodes.length)
   expect(rows).toHaveLength(2)
-  expect(rows.map((row) => row.name)).toEqual(['editor.background', 'editor.showUnused'])
+  expect(rows.map((row) => row.name)).toStrictEqual(['editor.background', 'editor.showUnused'])
   expect(rows[0].childCount).toBe(2)
   expect(rows[1].childCount).toBe(2)
 })

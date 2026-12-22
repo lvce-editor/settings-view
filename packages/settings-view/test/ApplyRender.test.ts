@@ -31,5 +31,5 @@ test('applyRender returns empty array when diffResult is empty', () => {
   const diffResult: readonly number[] = []
   const result = applyRender(oldState, newState, diffResult)
 
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })

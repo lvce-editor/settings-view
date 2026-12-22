@@ -31,7 +31,7 @@ test('handleContextMenu shows the setting context menu', async () => {
 
   expect(result).toBe(state)
   const { id } = state
-  expect(mockRpc.invocations).toEqual([
+  expect(mockRpc.invocations).toStrictEqual([
     ['ContextMenu.show2', id, MenuEntryId.Settings, 100, 200, { menuId: MenuEntryId.Settings, settingId: 'editor.fontSize' }],
   ])
 })

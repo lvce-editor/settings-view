@@ -17,7 +17,7 @@ test('getNewModifiedSettings adds new name when it does not exist', () => {
     setting2: false,
   }
   const result = getNewModifiedSettings(modifiedSettings, 'setting3')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     setting1: true,
     setting2: false,
     setting3: true,
@@ -28,7 +28,7 @@ test('getNewModifiedSettings adds new name when it does not exist', () => {
 test('getNewModifiedSettings works with empty object', () => {
   const modifiedSettings: ModifiedSettings = {}
   const result = getNewModifiedSettings(modifiedSettings, 'setting1')
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     setting1: true,
   })
   expect(result).not.toBe(modifiedSettings)

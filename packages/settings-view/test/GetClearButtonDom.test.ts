@@ -27,7 +27,7 @@ test('getClearButtonDom returns enabled button and icon when hasSearchValue is t
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getClearButtonDom returns disabled button and icon when hasSearchValue is false', () => {
@@ -51,5 +51,5 @@ test('getClearButtonDom returns disabled button and icon when hasSearchValue is 
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })

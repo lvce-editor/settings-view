@@ -37,19 +37,19 @@ test('handleResizerPointerDown handles zero coordinates', () => {
   const state: SettingsState = createDefaultState()
   const result = handleResizerPointerDown(state, 0, 0)
   expect(result).toBe(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('handleResizerPointerDown handles negative coordinates', () => {
   const state: SettingsState = createDefaultState()
   const result = handleResizerPointerDown(state, -10, -20)
   expect(result).toBe(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })
 
 test('handleResizerPointerDown handles large coordinates', () => {
   const state: SettingsState = createDefaultState()
   const result = handleResizerPointerDown(state, 10_000, 20_000)
   expect(result).toBe(state)
-  expect(result).toEqual(state)
+  expect(result).toStrictEqual(state)
 })

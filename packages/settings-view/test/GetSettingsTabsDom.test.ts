@@ -25,7 +25,7 @@ test('getSettingsTabsDom returns expected DOM structure for single tab', () => {
     text('Test Tab'),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getSettingsTabsDom returns expected DOM structure for multiple tabs', () => {
@@ -75,7 +75,7 @@ test('getSettingsTabsDom returns expected DOM structure for multiple tabs', () =
     text('Tab 3'),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getSettingsTabsDom handles empty tabs array', () => {
@@ -91,7 +91,7 @@ test('getSettingsTabsDom handles empty tabs array', () => {
     },
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getSettingsTabsDom handles tabs with special characters', () => {
@@ -130,5 +130,5 @@ test('getSettingsTabsDom handles tabs with special characters', () => {
     text('Tab with < > " \''),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })

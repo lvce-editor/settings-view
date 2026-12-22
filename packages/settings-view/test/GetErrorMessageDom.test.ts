@@ -5,14 +5,14 @@ import { getErrorMessageDom } from '../src/parts/GetErrorMessageDom/GetErrorMess
 
 test('getErrorMessageDom returns empty array when error message is empty', () => {
   const result = getErrorMessageDom('')
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getErrorMessageDom returns virtual DOM with error message', () => {
   const errorMessage = 'This is an error message'
   const result = getErrorMessageDom(errorMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ErrorMessage,
@@ -26,7 +26,7 @@ test('getErrorMessageDom returns virtual DOM with non-empty error message', () =
   const errorMessage = 'Invalid input value'
   const result = getErrorMessageDom(errorMessage)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 1,
       className: ClassNames.ErrorMessage,

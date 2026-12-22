@@ -4,7 +4,7 @@ import { restoreState } from '../src/parts/RestoreState/RestoreState.ts'
 test('restoreState returns default values when savedState is null', () => {
   const result = restoreState(null)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -19,7 +19,7 @@ test('restoreState returns default values when savedState is null', () => {
 test('restoreState returns default values when savedState is undefined', () => {
   const result = restoreState(undefined)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -34,7 +34,7 @@ test('restoreState returns default values when savedState is undefined', () => {
 test('restoreState returns default values when savedState is empty object', () => {
   const result = restoreState({})
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -49,7 +49,7 @@ test('restoreState returns default values when savedState is empty object', () =
 test('restoreState returns default values when savedState is not an object', () => {
   const result = restoreState('not an object')
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -64,7 +64,7 @@ test('restoreState returns default values when savedState is not an object', () 
 test('restoreState returns default values when savedState is a number', () => {
   const result = restoreState(123)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -79,7 +79,7 @@ test('restoreState returns default values when savedState is a number', () => {
 test('restoreState returns default values when savedState is a boolean', () => {
   const result = restoreState(true)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -99,7 +99,7 @@ test('restoreState extracts minLineY correctly', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 75,
     history: [],
     historyIndex: -1,
@@ -118,7 +118,7 @@ test('restoreState extracts deltaY correctly', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 150,
     history: [],
     historyIndex: -1,
@@ -138,7 +138,7 @@ test('restoreState handles all properties correctly', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 200,
     history: [],
     historyIndex: -1,
@@ -158,7 +158,7 @@ test('restoreState handles minLineY as non-number', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 50,
     history: [],
     historyIndex: -1,
@@ -178,7 +178,7 @@ test('restoreState handles deltaY as non-number', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -198,7 +198,7 @@ test('restoreState handles negative values', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: -50,
     history: [],
     historyIndex: -1,
@@ -218,7 +218,7 @@ test('restoreState handles zero values', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     history: [],
     historyIndex: -1,
@@ -238,7 +238,7 @@ test('restoreState handles large values', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 999_999,
     history: [],
     historyIndex: -1,
@@ -260,7 +260,7 @@ test('restoreState handles extra properties in savedState', () => {
 
   const result = restoreState(savedState)
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 50,
     history: [],
     historyIndex: -1,
@@ -280,7 +280,7 @@ test('restoreState extracts history correctly', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual(['search1', 'search2', 'search3'])
+  expect(result.history).toStrictEqual(['search1', 'search2', 'search3'])
   expect(result.historyIndex).toBe(1)
 })
 
@@ -292,7 +292,18 @@ test('restoreState limits history to 10 items', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual(['search3', 'search4', 'search5', 'search6', 'search7', 'search8', 'search9', 'search10', 'search11', 'search12'])
+  expect(result.history).toStrictEqual([
+    'search3',
+    'search4',
+    'search5',
+    'search6',
+    'search7',
+    'search8',
+    'search9',
+    'search10',
+    'search11',
+    'search12',
+  ])
   expect(result.historyIndex).toBe(-1) // Index is out of bounds after limiting
 })
 
@@ -304,7 +315,7 @@ test('restoreState filters non-string history items', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual(['search1', 'search2', 'search3', 'search4'])
+  expect(result.history).toStrictEqual(['search1', 'search2', 'search3', 'search4'])
   expect(result.historyIndex).toBe(3) // Index 3 corresponds to 'search4' which is still valid
 })
 
@@ -316,7 +327,7 @@ test('restoreState handles historyIndex out of bounds', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual(['search1', 'search2'])
+  expect(result.history).toStrictEqual(['search1', 'search2'])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -328,7 +339,7 @@ test('restoreState handles historyIndex as non-number', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual(['search2'])
+  expect(result.history).toStrictEqual(['search2'])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -340,7 +351,7 @@ test('restoreState handles history as non-array', () => {
 
   const result = restoreState(savedState)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 

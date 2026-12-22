@@ -5,12 +5,12 @@ import { getSettingsModifiedIndicatorDom } from '../src/parts/GetSettingsModifie
 
 test('getSettingsModifiedIndicatorDom returns empty array when isModified is false', () => {
   const result = getSettingsModifiedIndicatorDom(false)
-  expect(result).toEqual([])
+  expect(result).toStrictEqual([])
 })
 
 test('getSettingsModifiedIndicatorDom returns modified indicator when isModified is true', () => {
   const result = getSettingsModifiedIndicatorDom(true)
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.ModifiedIndicator,

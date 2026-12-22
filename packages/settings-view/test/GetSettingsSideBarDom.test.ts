@@ -6,7 +6,7 @@ import { getSettingsSideBarDom } from '../src/parts/GetSettingsSideBarDom/GetSet
 test('getSettingsSideBarDom handles clicks across the whole sidebar', () => {
   const virtualDom = getSettingsSideBarDom([])
 
-  expect(virtualDom[0]).toEqual({
+  expect(virtualDom[0]).toStrictEqual({
     childCount: 1,
     className: 'SettingsSideBar',
     onClick: DomEventListenerFunctions.HandleClickTab,

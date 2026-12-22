@@ -7,7 +7,7 @@ test('getSpacerDom returns spacer div with height', () => {
   const height = 250
   const result = getSpacerDom(height)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.SettingsItemsSpacer,
@@ -21,7 +21,7 @@ test('getSpacerDom with zero height', () => {
   const height = 0
   const result = getSpacerDom(height)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 0,
       className: ClassNames.SettingsItemsSpacer,

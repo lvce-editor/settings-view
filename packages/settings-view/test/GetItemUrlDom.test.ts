@@ -26,7 +26,7 @@ test.each([
   }
   const domId = getInputId(item.id)
 
-  expect(getItemUrlVirtualDom(item)).toEqual([
+  expect(getItemUrlVirtualDom(item)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,
@@ -76,7 +76,7 @@ test('getItemUrlVirtualDom returns virtual DOM with error when validation fails'
   const result = getItemUrlVirtualDom(item)
   const domId = getInputId(item.id)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     {
       childCount: 4,
       className: ClassNames.SettingsItem,

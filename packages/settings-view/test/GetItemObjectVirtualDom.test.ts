@@ -20,7 +20,7 @@ test('getItemObjectVirtualDom renders an editable object setting', () => {
     value: { 'github.com': 'https://github.com' },
   }
 
-  expect(getItemObjectVirtualDom(item)).toEqual([
+  expect(getItemObjectVirtualDom(item)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,

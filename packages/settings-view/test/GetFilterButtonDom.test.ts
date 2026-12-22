@@ -27,5 +27,5 @@ test('getFilterButtonDom returns filter button and icon', () => {
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })

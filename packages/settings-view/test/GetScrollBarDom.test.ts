@@ -8,12 +8,12 @@ test('getScrollBarDom returns scrollbar with thumb when visible is true', () => 
   const result = getScrollBarDom(true)
 
   expect(result).toHaveLength(2)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: `${ClassNames.SettingsScrollBar} ${ClassNames.SettingsScrollBarSmall}`,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 0,
     className: ClassNames.SettingsScrollBarThumb,
     onPointerDown: DomEventListenerFunctions.HandleScrollBarPointerDown,

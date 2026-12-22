@@ -60,7 +60,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for normal item', 
     text('Test Description'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom renders a false value as unchecked', () => {
@@ -142,7 +142,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with erro
     text('Error occurred'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for modified item', () => {
@@ -200,7 +200,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for modified item'
     text('Test Description'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with error and modified', () => {
@@ -264,7 +264,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with erro
     text('Validation error'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with empty description', () => {
@@ -322,7 +322,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with empt
     text(''),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with empty heading', () => {
@@ -380,7 +380,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with empt
     text('Test Description'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with hasError true but empty errorMessage', () => {
@@ -438,7 +438,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with hasE
     text('Test Description'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with different id', () => {
@@ -496,7 +496,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with diff
     text('Test Description'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom returns correct DOM structure for item with long error message', () => {
@@ -560,7 +560,7 @@ test('getItemCheckBoxVirtualDom returns correct DOM structure for item with long
     text('This is a very long error message that describes the problem in detail'),
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getItemCheckBoxVirtualDom renders a checkbox when toggles are disabled', () => {

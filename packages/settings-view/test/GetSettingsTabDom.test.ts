@@ -19,7 +19,7 @@ test('getTabVirtualDom returns expected DOM structure for normal tab', () => {
     text('Test Tab'),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getTabVirtualDom returns expected DOM structure for selected tab', () => {
@@ -39,7 +39,7 @@ test('getTabVirtualDom returns expected DOM structure for selected tab', () => {
     text('Test Tab'),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getTabVirtualDom handles empty string', () => {
@@ -59,7 +59,7 @@ test('getTabVirtualDom handles empty string', () => {
     text(''),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })
 
 test('getTabVirtualDom handles special characters', () => {
@@ -79,5 +79,5 @@ test('getTabVirtualDom handles special characters', () => {
     text('Tab with & special chars < > " \''),
   ]
 
-  expect(virtualDom).toEqual(expectedDom)
+  expect(virtualDom).toStrictEqual(expectedDom)
 })

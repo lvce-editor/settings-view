@@ -31,7 +31,7 @@ test('renderSettingValues serializes array values as JSON', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'simpleBrowser.shortcuts', value: '["ctrl+p","ctrl+b"]' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'simpleBrowser.shortcuts', value: '["ctrl+p","ctrl+b"]' }]])
 })
 
 test('renderSettingValues serializes object values as JSON', () => {
@@ -59,7 +59,7 @@ test('renderSettingValues serializes object values as JSON', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'git.remoteHosts', value: '{"github.com":"https://example.com"}' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'git.remoteHosts', value: '{"github.com":"https://example.com"}' }]])
 })
 
 test('renderSettingValues applies the persisted value to enum controls', () => {
@@ -91,7 +91,7 @@ test('renderSettingValues applies the persisted value to enum controls', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'workbench.sideBarLocation', value: 'left' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'workbench.sideBarLocation', value: 'left' }]])
 })
 
 test('renderSettingValues maps legacy namespaced enum values to current option ids', () => {
@@ -123,7 +123,7 @@ test('renderSettingValues maps legacy namespaced enum values to current option i
 
   const result = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.lineNumbers', value: 'off' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.lineNumbers', value: 'off' }]])
 })
 
 test('renderSettingValues keeps an empty number preference blank', () => {
@@ -151,7 +151,7 @@ test('renderSettingValues keeps an empty number preference blank', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.fontSize', value: '' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.fontSize', value: '' }]])
 })
 
 test('renderSettingValues uses item values only for missing preferences', () => {
@@ -190,7 +190,7 @@ test('renderSettingValues uses item values only for missing preferences', () => 
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'Viewlet.setInputValues',
     1,
     [
@@ -233,7 +233,7 @@ test('renderSettingValues does not reset a color input changed by the user', () 
 
   const result = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, []])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, []])
 })
 
 test('renderSettingValues initializes a color input when its value did not change', () => {
@@ -260,7 +260,7 @@ test('renderSettingValues initializes a color input when its value did not chang
 
   const result = renderSettingValues(state, state)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.background', value: '#ffffff' }]])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, [{ name: 'editor.background', value: '#ffffff' }]])
 })
 
 test.skip('renderSettingValues returns correct ViewletCommand for numeric and string settings', () => {
@@ -307,7 +307,7 @@ test.skip('renderSettingValues returns correct ViewletCommand for numeric and st
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'Viewlet.setInputValues',
     1,
     [
@@ -350,7 +350,7 @@ test.skip('renderSettingValues returns empty array when no numeric or string set
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, []])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, []])
 })
 
 test.skip('renderSettingValues handles empty filteredItems', () => {
@@ -363,7 +363,7 @@ test.skip('renderSettingValues handles empty filteredItems', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual(['Viewlet.setInputValues', 1, []])
+  expect(result).toStrictEqual(['Viewlet.setInputValues', 1, []])
 })
 
 test.skip('renderSettingValues handles mixed setting types', () => {
@@ -421,7 +421,7 @@ test.skip('renderSettingValues handles mixed setting types', () => {
 
   const result: ViewletCommand = renderSettingValues(oldState, newState)
 
-  expect(result).toEqual([
+  expect(result).toStrictEqual([
     'Viewlet.setInputValues',
     1,
     [

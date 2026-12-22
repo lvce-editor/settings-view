@@ -10,12 +10,12 @@ test('getSettingsHeaderDom returns correct structure with hasSearchValue true', 
   const result = getSettingsHeaderDom(filteredSettingsCount, hasSearchValue)
 
   expect(result).toHaveLength(9)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.SettingsHeader,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 4,
     className: mergeClassNames(ClassNames.SettingsInputWrapper, 'SearchField'),
     type: VirtualDomElements.Div,
@@ -28,12 +28,12 @@ test('getSettingsHeaderDom returns correct structure with hasSearchValue false',
   const result = getSettingsHeaderDom(filteredSettingsCount, hasSearchValue)
 
   expect(result).toHaveLength(7)
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 1,
     className: ClassNames.SettingsHeader,
     type: VirtualDomElements.Div,
   })
-  expect(result[1]).toEqual({
+  expect(result[1]).toStrictEqual({
     childCount: 3,
     className: mergeClassNames(ClassNames.SettingsInputWrapper, 'SearchField'),
     type: VirtualDomElements.Div,

@@ -17,7 +17,7 @@ test('gets the current worker state instead of the last rendered state', () => {
   const newState = { ...oldState, searchValue: 'current search' }
   SettingsStates.set(uid, oldState, newState)
 
-  expect(commandMap['Settings.getComponentState'](uid)).toEqual(newState)
+  expect(commandMap['Settings.getComponentState'](uid)).toStrictEqual(newState)
 })
 
 test('sets the full component state and makes it available for rendering', async () => {
@@ -27,7 +27,7 @@ test('sets the full component state and makes it available for rendering', async
   await commandMap['Settings.setComponentState'](uid, newState)
 
   expect(SettingsStates.get(uid)).toMatchObject({ newState, oldState })
-  expect(commandMap['Settings.getComponentState'](uid)).toEqual(newState)
+  expect(commandMap['Settings.getComponentState'](uid)).toStrictEqual(newState)
   expect(diff2(uid)).toContain(3)
 })
 
@@ -36,7 +36,7 @@ test.each([null, [], 'invalid', 1])('rejects invalid component state %p without 
 
   await expect(commandMap['Settings.setComponentState'](uid, value as SettingsState)).rejects.toThrow('Settings state must be an object')
 
-  expect(SettingsStates.get(uid)).toEqual(before)
+  expect(SettingsStates.get(uid)).toStrictEqual(before)
 })
 
 test('rejects a changed component id without changing state', async () => {
@@ -44,5 +44,5 @@ test('rejects a changed component id without changing state', async () => {
 
   await expect(commandMap['Settings.setComponentState'](uid, { ...before.newState, id: 43 })).rejects.toThrow('Settings state id must remain 42')
 
-  expect(SettingsStates.get(uid)).toEqual(before)
+  expect(SettingsStates.get(uid)).toStrictEqual(before)
 })

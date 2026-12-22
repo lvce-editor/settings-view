@@ -42,7 +42,7 @@ test('getSettingsInputButtonsDom returns enabled button when hasSearchValue is t
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })
 
 test('getSettingsInputButtonsDom returns disabled button when hasSearchValue is false', () => {
@@ -81,5 +81,5 @@ test('getSettingsInputButtonsDom returns disabled button when hasSearchValue is 
     },
   ]
 
-  expect(result).toEqual(expectedDom)
+  expect(result).toStrictEqual(expectedDom)
 })

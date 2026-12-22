@@ -21,7 +21,7 @@ test('saveState returns SavedState object with correct structure', () => {
 test('saveState returns default values for all properties', () => {
   const result = saveState(createDefaultState())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     focus: 0,
     history: [],
@@ -38,7 +38,7 @@ test('saveState returns default values for all properties', () => {
 test('saveState works with zero uid', () => {
   const result = saveState(createDefaultState())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     focus: 0,
     history: [],
@@ -55,7 +55,7 @@ test('saveState works with zero uid', () => {
 test('saveState works with negative uid', () => {
   const result = saveState(createDefaultState())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     focus: 0,
     history: [],
@@ -72,7 +72,7 @@ test('saveState works with negative uid', () => {
 test('saveState works with large uid', () => {
   const result = saveState(createDefaultState())
 
-  expect(result).toEqual({
+  expect(result).toStrictEqual({
     deltaY: 0,
     focus: 0,
     history: [],
@@ -112,9 +112,9 @@ test('saveState returns same structure regardless of uid value', () => {
   const result2 = saveState(createDefaultState())
   const result3 = saveState(createDefaultState())
 
-  expect(result1).toEqual(result2)
-  expect(result2).toEqual(result3)
-  expect(result1).toEqual(result3)
+  expect(result1).toStrictEqual(result2)
+  expect(result2).toStrictEqual(result3)
+  expect(result1).toStrictEqual(result3)
 })
 
 test('saveState returns immutable object structure', () => {
@@ -168,7 +168,7 @@ test('saveState saves history from state', () => {
 
   const result = saveState(state)
 
-  expect(result.history).toEqual(['search1', 'search2', 'search3'])
+  expect(result.history).toStrictEqual(['search1', 'search2', 'search3'])
   expect(result.historyIndex).toBe(1)
 })
 

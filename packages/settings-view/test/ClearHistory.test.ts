@@ -12,7 +12,7 @@ test('clearHistory sets history to empty array', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.history).toHaveLength(0)
 })
 
@@ -37,7 +37,7 @@ test('clearHistory clears history when already empty', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -54,7 +54,7 @@ test('clearHistory preserves other state properties', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
   expect(result.focus).toBe(42)
   expect(result.height).toBe(100)
@@ -71,7 +71,7 @@ test('clearHistory handles state with single history item', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -84,7 +84,7 @@ test('clearHistory handles state with historyIndex at end', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -97,7 +97,7 @@ test('clearHistory handles state with historyIndex at beginning', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })
 
@@ -122,6 +122,6 @@ test('clearHistory handles state with many history items', () => {
 
   const result: SettingsState = clearHistory(state)
 
-  expect(result.history).toEqual([])
+  expect(result.history).toStrictEqual([])
   expect(result.historyIndex).toBe(-1)
 })

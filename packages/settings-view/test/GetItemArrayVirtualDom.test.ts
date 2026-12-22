@@ -20,7 +20,7 @@ test('getItemArrayVirtualDom renders an editable array setting', () => {
     value: [],
   }
 
-  expect(getItemArrayVirtualDom(item)).toEqual([
+  expect(getItemArrayVirtualDom(item)).toStrictEqual([
     {
       childCount: 3,
       className: ClassNames.SettingsItem,
@@ -70,7 +70,7 @@ test('getItemArrayVirtualDom renders validation errors', () => {
 
   const result = getItemArrayVirtualDom(item)
 
-  expect(result[0]).toEqual({
+  expect(result[0]).toStrictEqual({
     childCount: 4,
     className: ClassNames.SettingsItem,
     'data-modified': true,
